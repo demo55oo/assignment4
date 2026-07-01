@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Assignment4",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Youssef\",\n  \"age\": 24,\n  \"email\": \"youssef@gmail.com\"\n}"
+        },
+        "url": "http://localhost:3000/user"
+      }
+    },
+    {
+      "name": "Update User",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ahmed Updated\",\n  \"age\": 23\n}"
+        },
+        "url": "http://localhost:3000/user/1"
+      }
+    },
+    {
+      "name": "Delete User by ID param",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/user/3"
+      }
+    },
+    {
+      "name": "Delete User by body",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 2\n}"
+        },
+        "url": "http://localhost:3000/user"
+      }
+    },
+    {
+      "name": "Get User by Name",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/user/getByName?name=Ahmed",
+          "host": ["http://localhost:3000"],
+          "path": ["user", "getByName"],
+          "query": [{ "key": "name", "value": "Ahmed" }]
+        }
+      }
+    },
+    {
+      "name": "Get All Users",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/user"
+      }
+    },
+    {
+      "name": "Filter Users by Min Age",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/user/filter?minAge=20",
+          "host": ["http://localhost:3000"],
+          "path": ["user", "filter"],
+          "query": [{ "key": "minAge", "value": "20" }]
+        }
+      }
+    },
+    {
+      "name": "Get User by ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/user/1"
+      }
+    }
+  ]
+}

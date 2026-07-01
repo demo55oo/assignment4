@@ -1,0 +1,49 @@
+MUSICANA DATABASE - ERD
+
+ENTITIES:
+
+Musician
+  - musician_id (PK)
+  - name
+  - street
+  - city
+  - phone
+
+Instrument
+  - instrument_name (PK)
+  - musical_key
+
+Album
+  - album_id (PK)
+  - title
+  - copyright_date
+  - producer_id (FK -> Musician)
+
+Song
+  - song_title (PK)
+  - author
+  - album_id (FK -> Album)
+
+Musician_Instrument (junction)
+  - musician_id (FK -> Musician)
+  - instrument_name (FK -> Instrument)
+  PK: (musician_id, instrument_name)
+
+Musician_Song (junction)
+  - musician_id (FK -> Musician)
+  - song_title (FK -> Song)
+  PK: (musician_id, song_title)
+
+RELATIONSHIPS:
+
+Musician --< produces >-- Album
+  One musician produces many albums, each album has exactly one producer.
+
+Album --< contains >-- Song
+  One album has many songs, each song belongs to exactly one album.
+
+Musician >--< plays >--< Instrument
+  Many-to-many through Musician_Instrument.
+
+Musician >--< performs >--< Song
+  Many-to-many through Musician_Song.
